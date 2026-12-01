@@ -1,3 +1,8 @@
 spring:
   application:
     name: play2048-backend
+
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml
+    path: /swagger-ui.html
