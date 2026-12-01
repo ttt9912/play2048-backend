@@ -15,6 +15,10 @@ paths:
       operationId: createGame
       summary: |
         Start a new game
+      description: |
+        Creates a new game with status `IN_PROGRESS` on a 4×4 board.
+        The board starts with 2 to 8 tiles of value `2`, placed in random cells.
+        All other cells are empty (`null`).
       responses:
         '201':
           description: |
@@ -108,8 +112,8 @@ components:
           type: integer
           nullable: true
       example:
-        - [ null, 8, 2, 2 ]
-        - [ 4, 2, null, 2 ]
+        - [ null, null, 2, 2 ]
+        - [ null, 2, null, 2 ]
         - [ null, null, null, null ]
         - [ null, null, null, 2 ]
 
