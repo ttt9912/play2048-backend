@@ -4,6 +4,7 @@ import ch.tschachtli.play2048backend.api.model.GameDto;
 import ch.tschachtli.play2048backend.api.model.MoveRequestDto;
 import ch.tschachtli.play2048backend.api.model.SuggestionDto;
 import ch.tschachtli.play2048backend.business.GamesService;
+import ch.tschachtli.play2048backend.mapper.DirectionMapper;
 import ch.tschachtli.play2048backend.mapper.GameDtoMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,12 +29,13 @@ public class GamesController implements GamesApi {
     }
 
     @Override
-    public ResponseEntity<SuggestionDto> getSuggestion(UUID gameId) {
-        throw new UnsupportedOperationException("NOT IMPLEMENTED");
+    public ResponseEntity<GameDto> makeMove(final UUID gameId, final MoveRequestDto moveRequestDto) {
+        final GameDto result = GameDtoMapper.map(gamesService.makeMove(gameId, DirectionMapper.map(moveRequestDto.getDirection())));
+        return ResponseEntity.ok(result);
     }
 
     @Override
-    public ResponseEntity<GameDto> makeMove(UUID gameId, MoveRequestDto moveRequestDto) {
+    public ResponseEntity<SuggestionDto> getSuggestion(final UUID gameId) {
         throw new UnsupportedOperationException("NOT IMPLEMENTED");
     }
 }

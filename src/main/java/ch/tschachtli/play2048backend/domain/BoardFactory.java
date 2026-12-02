@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
-// TODO: put into the board class?
 @Component
 public class BoardFactory {
     private static final int MIN_INITIAL_TILES = 2;
