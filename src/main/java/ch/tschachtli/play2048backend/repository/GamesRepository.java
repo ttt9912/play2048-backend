@@ -16,6 +16,14 @@ public class GamesRepository {
         games.put(game.id(), game);
     }
 
+    public Game get(final UUID gameId) {
+        final Game game = games.get(gameId);
+        if (game == null) {
+            throw new GameNotFoundException(gameId);
+        }
+        return game;
+    }
+
     public Game update(final UUID gameId, final UnaryOperator<Game> updateFunction) {
         final Game updated = games.computeIfPresent(gameId, (_, game) -> updateFunction.apply(game));
         if (updated == null) {

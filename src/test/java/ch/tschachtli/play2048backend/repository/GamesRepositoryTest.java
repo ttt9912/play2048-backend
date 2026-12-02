@@ -16,6 +16,28 @@ class GamesRepositoryTest {
     }
 
     @Test
+    void getsExistingGame() {
+        // Arrange
+        final Game game = createGame();
+        repository.save(game);
+
+        // Act
+        final Game result = repository.get(game.id());
+
+        // Assert
+        assertSame(game, result);
+    }
+
+    @Test
+    void throwsWhenGettingNonexistentGame() {
+        // Act & Assert
+        assertThrows(
+                GameNotFoundException.class,
+                () -> repository.get(UUID.randomUUID())
+        );
+    }
+
+    @Test
     void updatesExistingGame() {
         // Arrange
         final Game game = createGame();

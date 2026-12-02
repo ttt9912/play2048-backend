@@ -8,4 +8,8 @@ public final class DirectionMapper {
     public static Direction map(DirectionDto directionDto) {
         return Direction.valueOf(directionDto.name());
     }
+
+    public static DirectionDto map(Direction direction) {
+        return DirectionDto.valueOf(direction.name());
+    }
 }

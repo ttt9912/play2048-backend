@@ -11,8 +11,15 @@ class DirectionMapperTest {
 
     @ParameterizedTest
     @EnumSource(DirectionDto.class)
-    void shouldMapAllDirections(DirectionDto directionDto) {
+    void shouldMapDirectionDtoToDirection(DirectionDto directionDto) {
         final Direction result = DirectionMapper.map(directionDto);
         assertEquals(directionDto.name(), result.name());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Direction.class)
+    void shouldMapDirectionToDirectionDto(Direction direction) {
+        final DirectionDto result = DirectionMapper.map(direction);
+        assertEquals(direction.name(), result.name());
     }
 }

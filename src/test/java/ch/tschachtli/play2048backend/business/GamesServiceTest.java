@@ -2,6 +2,8 @@ package ch.tschachtli.play2048backend.business;
 
 import ch.tschachtli.play2048backend.domain.*;
 import ch.tschachtli.play2048backend.repository.GamesRepository;
+import ch.tschachtli.play2048backend.suggestions.CachedExpectimaxSuggestionService;
+import ch.tschachtli.play2048backend.suggestions.SuggestionService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -9,6 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.UnaryOperator;
 
@@ -29,6 +32,9 @@ class GamesServiceTest {
 
     @Mock
     private TileSpawner tileSpawner;
+
+    @Mock
+    private SuggestionService suggestionService;
 
     @InjectMocks
     private GamesService gamesService;
@@ -156,6 +162,64 @@ class GamesServiceTest {
         );
 
         verifyNoInteractions(tileSpawner);
+    }
+
+    @Test
+    void suggestsMoveForExistingGameWithoutChangingIt() {
+        // Arrange
+        final Board board = new Board(new int[][]{
+                {2, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0}
+        });
+        final Game game = new Game(
+                UUID.randomUUID(),
+                board,
+                Game.Status.IN_PROGRESS
+        );
+
+        when(repository.get(game.id())).thenReturn(game);
+        when(suggestionService.suggestNextMove(board)).thenReturn(Optional.of(LEFT));
+
+        // Act
+        final Direction result = gamesService.suggestMove(game.id());
+
+        // Assert
+        assertEquals(LEFT, result);
+        assertEquals(board, game.board());
+        verify(repository).get(game.id());
+        verify(repository, never()).update(eq(game.id()), any());
+        verifyNoInteractions(tileSpawner);
+    }
+
+    @Test
+    void throwsWhenRequestingSuggestionForFinishedGame() {
+        // Arrange
+        final Game game = createGame(Game.Status.WON);
+        when(repository.get(game.id())).thenReturn(game);
+
+        // Act & Assert
+        assertThrows(
+                GameOverException.class,
+                () -> gamesService.suggestMove(game.id())
+        );
+
+        verifyNoInteractions(suggestionService);
+    }
+
+    @Test
+    void throwsWhenSuggestionServiceCannotFindLegalMove() {
+        // Arrange
+        final Game game = createGame(Game.Status.IN_PROGRESS);
+        when(repository.get(game.id())).thenReturn(game);
+        when(suggestionService.suggestNextMove(game.board())).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(
+                GameOverException.class,
+                () -> gamesService.suggestMove(game.id())
+        );
     }
 
     private void stubRepositoryUpdate(final Game game) {

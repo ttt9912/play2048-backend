@@ -36,6 +36,8 @@ public class GamesController implements GamesApi {
 
     @Override
     public ResponseEntity<SuggestionDto> getSuggestion(final UUID gameId) {
-        throw new UnsupportedOperationException("NOT IMPLEMENTED");
-    }
+        final SuggestionDto suggestion = new SuggestionDto(
+                DirectionMapper.map(gamesService.suggestMove(gameId))
+        );
+        return ResponseEntity.ok(suggestion);    }
 }
