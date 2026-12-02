@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: ghcr.io/ttt9912/play2048-backend:latest
+    restart: unless-stopped
+    ports:
+      # Optional: only needed to reach the API or Swagger UI directly.
+      - "8080:8080"
+
+  ui:
+    image: ghcr.io/ttt9912/play2048-ui:latest
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      # nginx proxies /api to this URL. Inside compose the backend is reachable by its service name.
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "4200:80"
