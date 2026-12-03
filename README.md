@@ -56,9 +56,6 @@ that could spawn afterwards, looks 2 moves ahead (3 when the board is nearly ful
 and scores the resulting boards by how steadily rows and columns rise or fall,
 how similar neighbouring tiles are, how many cells are empty, and the largest tile.
 
-Following its suggestions reached 2048 in about 85% of 220 simulated games under these rules,
-at a few milliseconds per suggestion.
-
 ## Run locally
 
 ### Start the backend
