@@ -2,7 +2,6 @@ package ch.tschachtli.play2048backend.business;
 
 import ch.tschachtli.play2048backend.domain.*;
 import ch.tschachtli.play2048backend.repository.GamesRepository;
-import ch.tschachtli.play2048backend.suggestions.CachedExpectimaxSuggestionService;
 import ch.tschachtli.play2048backend.suggestions.SuggestionService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

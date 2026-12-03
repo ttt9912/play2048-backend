@@ -12,7 +12,7 @@ services:
     depends_on:
       - backend
     environment:
-      # nginx proxies /api to this URL. Inside compose the backend is reachable by its service name.
+      # nginx proxies /api to this URL.
       BACKEND_URL: http://backend:8080
     ports:
       - "4200:80"

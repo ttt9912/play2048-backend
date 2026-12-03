@@ -8,8 +8,8 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class AdaptiveExpectimaxSuggestionServiceTest {
-    private final AdaptiveExpectimaxSuggestionService suggestionService = new AdaptiveExpectimaxSuggestionService();
+class ExpectimaxSuggestionServiceTest {
+    private final ExpectimaxSuggestionService suggestionService = new ExpectimaxSuggestionService();
 
     @Test
     void suggestsTheOnlyMoveThatChangesTheBoard() {

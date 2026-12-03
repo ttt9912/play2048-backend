@@ -25,8 +25,7 @@ import ch.tschachtli.play2048backend.domain.Direction;
  * Search depth adapts to the board: 2 moves ahead, 3 when the board is tight
  */
 @Component
-@ConditionalOnProperty(name = "app.suggestion.strategy", havingValue = "adaptive", matchIfMissing = true)
-public class AdaptiveExpectimaxSuggestionService implements SuggestionService {
+public class ExpectimaxSuggestionService implements SuggestionService {
 
     /**
      * Own moves to look ahead, including the suggested one, while the board still has room.

@@ -6,7 +6,3 @@ springdoc:
   swagger-ui:
     url: /openapi.yaml
     path: /swagger-ui.html
-
-app:
-  suggestion:
-    strategy: adaptive
